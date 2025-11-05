@@ -1,0 +1,5 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Link } from "react-router-dom";
+export const PostCard = ({ post, onUpvote }) => {
+    return (_jsx("article", { className: "rounded-lg border border-slate-800 bg-slate-900/60 p-4 shadow", children: _jsxs("header", { className: "flex items-start justify-between gap-4", children: [_jsxs("div", { children: [_jsx(Link, { to: `/posts/${post.id}`, className: "text-lg font-semibold text-primary-200 hover:text-primary-100", children: post.title }), _jsx("p", { className: "mt-1 text-sm text-slate-300", children: post.content }), _jsxs("div", { className: "mt-2 flex flex-wrap gap-2 text-xs text-slate-400", children: [_jsxs("span", { children: ["Votes: ", post.votes] }), _jsxs("span", { children: ["Replies: ", post.replies.length] }), post.answered && _jsx("span", { className: "text-emerald-400", children: "Answered" })] })] }), _jsx("button", { type: "button", onClick: () => onUpvote?.(post.id), className: "rounded-md border border-primary-500 px-3 py-1 text-sm font-medium text-primary-200 hover:bg-primary-500/10", children: "\u25B2 Upvote" })] }) }));
+};
